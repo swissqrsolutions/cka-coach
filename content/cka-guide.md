@@ -80,13 +80,12 @@ When something is broken, one link of this chain is broken. Troubleshooting = fi
 | Workloads & Scheduling | 15% | Running apps, their settings, which node they go on |
 | Storage | 10% | Disks for pods |
 
-## Do these 5 steps for EVERY question
+## Do these 4 steps for EVERY question
 
-1. **Run the `ssh` command** at the top of the question. Each question has its own machine.
-2. **Read the question twice.** Note the names, the namespace, file paths, numbers.
-3. **Solve it.**
-4. **Verify it.** Run a `k get` or a test. A fix that does not work scores zero.
-5. **Type `exit`** before the next question.
+1. **Decode.** Run the `ssh` command at the top. Read the question twice. Sort every phrase: WHERE (machine, namespace), HAVE (what exists), BROKEN or MISSING, WANT (when am I done), NEVER (what is forbidden).
+2. **Think.** Draw what exists and mark the problem. Say the answer in one sentence before you type. Not sure which kind of question it is? Use 3E.
+3. **Solve.** Find the command, do not memorise it: `k <command> --help` (read Examples), `--dry-run=client -o yaml` for new things, `k explain` for field names, or copy from the docs.
+4. **Prove.** Read the WANT part again and check it with `k get` or a test. A fix that does not work scores zero. Then type `exit`.
 
 Good habits:
 - `k` already means `kubectl`. Do not build other shortcuts. They vanish on every new machine.

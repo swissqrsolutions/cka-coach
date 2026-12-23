@@ -311,6 +311,23 @@
     if (t.length > 3500) t = t.slice(0, 3400) + '\n...\n\nMy question: ';
     return `<h2>Ask Claude</h2><div class="card"><a class="btn block" href="https://claude.ai/new?q=${encodeURIComponent(t)}" target="_blank" rel="noopener">Ask Claude about this question</a><p class="small">Opens claude.ai in a new tab with this question, the plan and the commands filled in. Type your question at the end and press Enter.</p></div>`;
   };
+  // the one method for every question: decode → think → solve → prove (coach.json "method"; replaces Plan and Remember)
+  const tk = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+  function methodTop(q, mode) {
+    const m = q.coach.method, open = mode === 'practise' ? '' : ' open';
+    const part = (n, title, sub, body) => `<details class="step mstep"${open}><summary>${n}. ${title}<span class="small">${sub}</span></summary><div class="body">${body}</div></details>`;
+    return `<h2>How to solve any question</h2>
+      <p class="small">Always the same 4 steps: <b>Decode → Think → Solve → Prove</b>.${open ? '' : ' Say your answer first. Then open the step.'}</p>
+      ${part(1, 'Decode', 'What do the words tell me?', `<p>Run the <code>ssh</code> line. Read the question twice. Sort every phrase:</p>
+        <div class="mrows">${m.decode.map(([k, w, x]) => `<div><b class="mk">${esc(k)}</b><div><q>${tk(w)}</q><p>${tk(x)}</p></div></div>`).join('')}</div>`)}
+      ${part(2, 'Think', 'Know the answer before you type.', `<p>Draw what exists. Mark what is broken with (?).</p><pre class="mdraw">${esc(m.draw)}</pre>
+        <p>Ask 3 questions:</p><ol class="mask">${m.ask.map(([a, b]) => `<li><b>${tk(a)}</b> ${tk(b)}</li>`).join('')}</ol>
+        <p><b>Say it in one sentence:</b> ${tk(m.say)}</p>
+        <p>The STATUS word tells you the next command:</p><div class="mrows">${m.status.map(([a, b, c]) => `<div class="mfind"><b>${esc(a)}</b> <span class="small">(${esc(c)})</span><p>${tk(b)}</p></div>`).join('')}</div>`)}
+      ${part(3, 'Solve', 'Find it, do not memorise it.', `<div class="mrows">${m.find.map(([a, b, c]) => `<div class="mfind"><b>${tk(a)}</b><p>${tk(b)}</p><p class="small">You find: ${tk(c)}</p></div>`).join('')}</div><p>${tk(m.change)}</p><p>Now do it: see <b>Solve it</b> below.</p>`)}
+      ${part(4, 'Prove', 'No proof, no points.', `<p>${tk(m.prove)}</p>`)}
+      ${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}`;
+  }
   function compactBody(q, mode = 'learn') {
     const st = q.story || {};
     const plan = (q.coach || {}).plan;
@@ -319,9 +336,10 @@
     phSeen = plan ? new Set() : null; const stepsAll = steps(all);
     phSeen = plan ? new Set() : null; const stepsOnly = steps(all.filter(x => !x.v)); const verify = steps(all.filter(x => x.v));
     phSeen = null;
-    const learnBox = plan ? merkBox(q) : mugBox(q);
+    const method = (q.coach || {}).method;
+    const learnBox = method ? '' : plan ? merkBox(q) : mugBox(q);
     const mot = `<div data-motion="${q.n}"></div>`; // filled by motion.js when this question has a short
-    const thinkCard = plan ? `<section class="card think"><div class="label">Plan</div><p class="plan">${esc(plan).replace(/-/g, "&#8209;")}</p>${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : q.think ? `<section class="card think"><div class="label">Think (15 seconds)</div>${q.think}${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : '';
+    const thinkCard = method ? methodTop(q, mode) : plan ? `<section class="card think"><div class="label">Plan</div><p class="plan">${esc(plan).replace(/-/g, "&#8209;")}</p>${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : q.think ? `<section class="card think"><div class="label">Think (15 seconds)</div>${q.think}${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : '';
     const build = `<h2>Build it in Killercoda</h2>
       <div class="card">${q.setup ? `<a class="btn block" href="${KILLERCODA}" target="_blank" rel="noopener">Open Killercoda</a>${codeBlock(q.setup)}<p class="small">Exam: already set up. Run <code>ssh</code> first, <code>exit</code> last.</p>` : '<p class="small">Cannot be built in a playground. Practise in killer.sh.</p>'}</div>`;
     const examNote = '';

@@ -49,7 +49,98 @@
    "k rollout status deployment/api -n app"
   ],
   "minutes": 2,
-  "plan": "ImagePullBackOff → describe (Events: not found) → get deployment -o wide (CONTAINERS) → set image nginx=nginx:1.27 → rollout status"
+  "plan": "ImagePullBackOff → describe (Events: not found) → get deployment -o wide (CONTAINERS) → set image nginx=nginx:1.27 → rollout status",
+  "method": {
+   "decode": [
+    [
+     "WHERE",
+     "In namespace `app`",
+     "Every command ends with `-n app`."
+    ],
+    [
+     "HAVE",
+     "the pod of deployment `api`",
+     "The deployment made the pod. So the deployment is the owner."
+    ],
+    [
+     "BROKEN",
+     "is not Running",
+     "This is a FIX task. Do not build anything new."
+    ],
+    [
+     "HOW",
+     "Find the cause",
+     "Look first. Do not guess."
+    ],
+    [
+     "WANT",
+     "so the pod reaches Running",
+     "You are done when the pod shows 1/1 Running."
+    ],
+    [
+     "NEVER",
+     "Do not delete the deployment",
+     "Change it where it is."
+    ]
+   ],
+   "draw": "deployment api   (owner)\n   |  makes\n   v\npod              (not Running)\n   |  needs\n   v\nimage            (?)",
+   "say": "Something stops the pod. I find the cause, then I fix the owner: the deployment.",
+   "ask": [
+    [
+     "What is broken?",
+     "The pod."
+    ],
+    [
+     "Who made it?",
+     "The deployment. So I fix the deployment, not the pod."
+    ],
+    [
+     "Who knows the cause?",
+     "Kubernetes. The STATUS word tells me where to look."
+    ]
+   ],
+   "status": [
+    [
+     "ImagePullBackOff",
+     "`k describe pod`: read Events at the bottom",
+     "this question"
+    ],
+    [
+     "CrashLoopBackOff",
+     "`k logs <pod-name> --previous`",
+     "question 2"
+    ],
+    [
+     "Pending",
+     "`k describe pod`: read Events at the bottom",
+     "question 3"
+    ]
+   ],
+   "find": [
+    [
+     "See the state and the cause",
+     "You type these every day: `get`, then `describe`.",
+     "`k get pods -n app`, then `k describe pod`"
+    ],
+    [
+     "Change the image",
+     "`k set --help` lists `image`. Then `k set image --help`: read Examples.",
+     "`kubectl set image deployment/nginx busybox=busybox nginx=nginx:1.9.1`"
+    ],
+    [
+     "Know the container name",
+     "`k get deployment api -o wide -n app`: column CONTAINERS.",
+     "`nginx`"
+    ],
+    [
+     "Wait until it is done",
+     "`k rollout --help` lists `status`.",
+     "`kubectl rollout status deployment/nginx`"
+    ]
+   ],
+   "change": "Copy the example. Change 3 things: the deployment name, the container name, the image. Then add `-n app`. The question gives no tag, so any real nginx tag is fine.",
+   "prove": "Read the WANT line again. Is the pod 1/1 Running? Does the deployment still exist? Then type `exit`."
+  }
  },
  "2": {
   "pattern": "Pod CrashLoopBackOff → logs --previous → fix command in Deployment",

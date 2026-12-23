@@ -471,3 +471,15 @@ body.mfull-open{overflow:hidden}
 .mcap .kr{color:#c8413a}.mcap .kg{color:#2e7a4d}.mcap .ko{color:#c0582f}.mcap .kb{color:#2a5cb3}
 .mterm{white-space:pre-wrap;word-break:break-all;height:12.2em;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .qlist .film{font-size:.9em;margin-left:4px}
+
+/* the one method: decode, think, solve, prove */
+.mstep>summary .small{display:block;font-weight:400}
+.mrows{display:grid;gap:10px;margin:8px 0}
+.mrows>div{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mrows>div.mfind{display:block}
+.mrows>div:last-child{border-bottom:0}
+.mrows p{margin:2px 0 0}.mrows q{font-style:italic}
+.mk{color:var(--accent);font-size:13px;letter-spacing:.04em;padding-top:3px}
+.mdraw{overflow-x:auto;font-size:12px;line-height:1.5;padding:10px;border:1px solid var(--line);border-radius:10px;margin:8px 0}
+.mask{padding-left:22px;margin:6px 0}
+.mstep code{overflow-wrap:anywhere;white-space:normal}
