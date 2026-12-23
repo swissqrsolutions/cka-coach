@@ -153,7 +153,8 @@
      "url": "https://kubernetes.io/docs/concepts/containers/images/#imagepullbackoff",
      "find": "what the status means. No fix command here."
     }
-   ]
+   ],
+   "watch": "Watch: why the pod is broken"
   }
  },
  "2": {

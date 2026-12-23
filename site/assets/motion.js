@@ -133,7 +133,7 @@ function preDraw(a) {
 }
 const CAM0 = [[0, 1200, 1710, .395], [1.2, 1200, 1800, .45]];
 const SHORTS = {
-  1: { long: true, audio: 'media/q1.mp3', json: 'media/q1film.json', film: genFilm },
+  1: { long: true, audio: 'media/q1.mp3?v=2', json: 'media/q1film.json', film: genFilm },
   2: { long: true, audio: 'media/q2.mp3', json: 'media/q2film.json', film: genFilm },
   3: { long: true, audio: 'media/q3.mp3', json: 'media/q3film.json', film: genFilm },
   4: { long: true, audio: 'media/q4.mp3', json: 'media/q4film.json', film: q4Film },

@@ -338,7 +338,7 @@
     phSeen = null;
     const method = (q.coach || {}).method;
     const learnBox = method ? '' : plan ? merkBox(q) : mugBox(q);
-    const mot = `<div data-motion="${q.n}"></div>`; // filled by motion.js when this question has a short
+    const mot = `${method && method.watch ? `<h2>${esc(method.watch)}</h2><p class="small">The video shows the reason. The 4 steps above show how to solve it.</p>` : ''}<div data-motion="${q.n}"></div>`; // filled by motion.js when this question has a short
     const thinkCard = method ? methodTop(q, mode) : plan ? `<section class="card think"><div class="label">Plan</div><p class="plan">${esc(plan).replace(/-/g, "&#8209;")}</p>${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : q.think ? `<section class="card think"><div class="label">Think (15 seconds)</div>${q.think}${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}</section>` : '';
     const build = `<h2>Build it in Killercoda</h2>
       <div class="card">${q.setup ? `<a class="btn block" href="${KILLERCODA}" target="_blank" rel="noopener">Open Killercoda</a>${codeBlock(q.setup)}<p class="small">Exam: already set up. Run <code>ssh</code> first, <code>exit</code> last.</p>` : '<p class="small">Cannot be built in a playground. Practise in killer.sh.</p>'}</div>`;
