@@ -135,7 +135,25 @@
    "prove": "Read the WANT line again. Is the pod 1/1 Running? Does the deployment still exist? Then type `exit`.",
    "pattern": "FIX pod",
    "rule": "Read STATUS first, then choose. Image error: describe. Crash: logs --previous.",
-   "planb": "`k edit deployment/api -n app`, change the `image:` line, save with `:wq`."
+   "planb": "`k edit deployment/api -n app`, change the `image:` line, save with `:wq`.",
+   "docs": [
+    {
+     "need": "I need the command to change the image",
+     "search": "update deployment",
+     "page": "Deployments",
+     "section": "Updating a Deployment",
+     "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment",
+     "find": "`kubectl set image deployment/nginx-deployment nginx=nginx:1.16.1` and, below it, `kubectl rollout status deployment/nginx-deployment`"
+    },
+    {
+     "need": "I do not know the word ImagePullBackOff",
+     "search": "ImagePullBackOff",
+     "page": "Images",
+     "section": "ImagePullBackOff",
+     "url": "https://kubernetes.io/docs/concepts/containers/images/#imagepullbackoff",
+     "find": "what the status means. No fix command here."
+    }
+   ]
   }
  },
  "2": {

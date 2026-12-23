@@ -855,6 +855,8 @@ Warning  Failed  ...  Failed to pull image "nginx:doesnotexist": ... not found  
 
 **Search:** `k set image --help`. The example ends with `nginx=nginx:1.9.1`. That is `container=image`.
 
+**Or in the docs:** search `update deployment`, open the page **Deployments**, go to **Updating a Deployment**.
+
 ```
 k get deployment api -o wide -n app
 ```
