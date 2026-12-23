@@ -24,10 +24,16 @@
  },
  {
   "keys": [
+   "not running"
+  ],
+  "hint": "Read STATUS first, then choose. Image error or Pending → describe (Events). Crash → logs --previous",
+  "cmds": "k get pods -n <ns>\nk describe pods -n <ns>\nk logs <pod> --previous -n <ns>"
+ },
+ {
+  "keys": [
    "crashloopbackoff",
    "keeps restarting",
    "restarts",
-   "not running",
    "never becomes ready",
    "not ready"
   ],

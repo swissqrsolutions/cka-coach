@@ -41,13 +41,6 @@
     "see": "api 1/1"
    }
   ],
-  "memorise": [
-   "k get pods -n app",
-   "k describe pod <pod> -n app   # Events: not found",
-   "k get deployment api -o wide -n app   # CONTAINERS",
-   "k set image deployment/api nginx=nginx:1.27 -n app",
-   "k rollout status deployment/api -n app"
-  ],
   "minutes": 2,
   "plan": "ImagePullBackOff → describe (Events: not found) → get deployment -o wide (CONTAINERS) → set image nginx=nginx:1.27 → rollout status",
   "method": {
@@ -102,17 +95,17 @@
    "status": [
     [
      "ImagePullBackOff",
-     "`k describe pod`: read Events at the bottom",
+     "`k describe pods -n app`: read Events. Logs do not help: the container never started.",
      "this question"
     ],
     [
      "CrashLoopBackOff",
-     "`k logs <pod-name> --previous`",
+     "`k logs <pod-name> --previous -n app`: the container started, then crashed.",
      "question 2"
     ],
     [
      "Pending",
-     "`k describe pod`: read Events at the bottom",
+     "`k describe pods -n app`: read Events. No node was found for the pod.",
      "question 3"
     ]
    ],
@@ -120,7 +113,7 @@
     [
      "See the state and the cause",
      "You type these every day: `get`, then `describe`.",
-     "`k get pods -n app`, then `k describe pod`"
+     "`k get pods -n app`, then `k describe pods -n app` (no pod name needed)"
     ],
     [
      "Change the image",
@@ -138,8 +131,11 @@
      "`kubectl rollout status deployment/nginx`"
     ]
    ],
-   "change": "Copy the example. Change 3 things: the deployment name, the container name, the image. Then add `-n app`. The question gives no tag, so any real nginx tag is fine.",
-   "prove": "Read the WANT line again. Is the pod 1/1 Running? Does the deployment still exist? Then type `exit`."
+   "change": "Copy the example. Change 3 things: the deployment name, the container name, the image. Then add `-n app`. Use the image the task gives you. This task gives none, so use a tag you know exists, like `nginx:1.27`.",
+   "prove": "Read the WANT line again. Is the pod 1/1 Running? Does the deployment still exist? Then type `exit`.",
+   "pattern": "FIX pod",
+   "rule": "Read STATUS first, then choose. Image error: describe. Crash: logs --previous.",
+   "planb": "`k edit deployment/api -n app`, change the `image:` line, save with `:wq`."
   }
  },
  "2": {

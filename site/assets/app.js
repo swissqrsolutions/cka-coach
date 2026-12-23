@@ -317,14 +317,14 @@
     const m = q.coach.method, open = mode === 'practise' ? '' : ' open';
     const part = (n, title, sub, body) => `<details class="step mstep"${open}><summary>${n}. ${title}<span class="small">${sub}</span></summary><div class="body">${body}</div></details>`;
     return `<h2>How to solve any question</h2>
-      <p class="small">Always the same 4 steps: <b>Decode → Think → Solve → Prove</b>.${open ? '' : ' Say your answer first. Then open the step.'}</p>
+      <p class="small">Always the same 4 steps: <b>Decode → Think → Solve → Prove</b>.</p><p><span class="chip">Pattern: ${esc(m.pattern)}</span> ${esc(m.rule)}</p><p class="small">${open ? '' : 'Say your answer first. Then open the step.'}</p>
       ${part(1, 'Decode', 'What do the words tell me?', `<p>Run the <code>ssh</code> line. Read the question twice. Sort every phrase:</p>
         <div class="mrows">${m.decode.map(([k, w, x]) => `<div><b class="mk">${esc(k)}</b><div><q>${tk(w)}</q><p>${tk(x)}</p></div></div>`).join('')}</div>`)}
       ${part(2, 'Think', 'Know the answer before you type.', `<p>Draw what exists. Mark what is broken with (?).</p><pre class="mdraw">${esc(m.draw)}</pre>
         <p>Ask 3 questions:</p><ol class="mask">${m.ask.map(([a, b]) => `<li><b>${tk(a)}</b> ${tk(b)}</li>`).join('')}</ol>
         <p><b>Say it in one sentence:</b> ${tk(m.say)}</p>
         <p>The STATUS word tells you the next command:</p><div class="mrows">${m.status.map(([a, b, c]) => `<div class="mfind"><b>${esc(a)}</b> <span class="small">(${esc(c)})</span><p>${tk(b)}</p></div>`).join('')}</div>`)}
-      ${part(3, 'Solve', 'Find it, do not memorise it.', `<div class="mrows">${m.find.map(([a, b, c]) => `<div class="mfind"><b>${tk(a)}</b><p>${tk(b)}</p><p class="small">You find: ${tk(c)}</p></div>`).join('')}</div><p>${tk(m.change)}</p><p>Now do it: see <b>Solve it</b> below.</p>`)}
+      ${part(3, 'Solve', 'Find it, do not memorise it.', `<p>Your search path:</p><div class="mrows">${m.find.map(([a, b, c]) => `<div class="mfind"><b>${tk(a)}</b><p>${tk(b)}</p><p class="small">You find: ${tk(c)}</p></div>`).join('')}</div><p>${tk(m.change)}</p>${m.planb ? `<p><b>Plan B:</b> ${tk(m.planb)}</p>` : ''}<p>Now do it: see <b>Solve it</b> below.</p>`)}
       ${part(4, 'Prove', 'No proof, no points.', `<p>${tk(m.prove)}</p>`)}
       ${q.budget ? `<p class="budget">⏱ ${esc(q.budget)}</p>` : ''}`;
   }

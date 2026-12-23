@@ -834,10 +834,10 @@ api-697db8cc78-hgvdr   0/1   ImagePullBackOff   0   60s   <-- STATUS
 
 ### Step 2. Why can't it download?
 
-**Why:** Kubernetes writes the reason into the pod's Events.
+**Why:** Kubernetes writes the reason into the pod's Events. You do not need the pod name: `describe pods` shows all pods in the namespace.
 
 ```
-k describe pod <pod-name> -n app
+k describe pods -n app
 ```
 You see:
 ```
@@ -845,11 +845,15 @@ Warning  Failed  ...  Failed to pull image "nginx:doesnotexist": ... not found  
 ```
 **Means:** the tag `doesnotexist` does not exist.
 
+**Many pods?** `k events -n app --types=Warning` shows only the problems.
+
 ---
 
 ### Step 3. What is the container called?
 
 **Why:** `k set image` needs the container name, not the deployment name.
+
+**Search:** `k set image --help`. The example ends with `nginx=nginx:1.9.1`. That is `container=image`.
 
 ```
 k get deployment api -o wide -n app
@@ -875,6 +879,10 @@ You see:
 deployment.apps/api image updated
 ```
 **Don't:** write `api=...`. Left of `=` is the container name.
+
+**Which tag?** Use the image the task gives you. This task gives none, so use a tag you know exists, like `nginx:1.27`.
+
+**Plan B:** you cannot find the command? Run `k edit deployment/api -n app`, change the `image:` line, save with `:wq`.
 
 ---
 
